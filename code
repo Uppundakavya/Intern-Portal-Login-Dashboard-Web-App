@@ -1,0 +1,129 @@
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+const App = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [internData, setInternData] = useState(null);
+
+  const Login = () => {
+    const [inputName, setInputName] = useState("");
+    const [password, setPassword] = useState("");
+
+    const handleLogin = (e) => {
+      e.preventDefault();
+      const referral = inputName.trim().toLowerCase().replace(/\s+/g, "") + "2025";
+
+      setInternData({
+        name: inputName.trim(),
+        referralCode: referral,
+        donationsRaised: 1250,
+        rewards: [
+          "Badge: First Donation",
+          "Certificate of Achievement",
+          "Top Fundraiser Award",
+        ],
+      });
+
+      setInputName("");
+      setPassword("");
+      setIsLoggedIn(true);
+    };
+
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+        <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+            Intern Login
+          </h2>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label htmlFor="username" className="block text-sm font-medium text-gray-700">
+                Username
+              </label>
+              <input
+                type="text"
+                id="username"
+                value={inputName}
+                onChange={(e) => setInputName(e.target.value)}
+                required
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                placeholder="Enter your username"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm text-sm"
+            >
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  };
+
+  const Dashboard = () => (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100 p-4">
+      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-2xl">
+        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Intern Dashboard</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="bg-blue-50 p-6 rounded-lg shadow-md">
+            <h3 className="text-xl font-semibold text-blue-800 mb-2">Intern Details</h3>
+            <p className="text-gray-700"><strong>Name:</strong> {internData.name}</p>
+            <p className="text-gray-700"><strong>Referral Code:</strong> {internData.referralCode}</p>
+          </div>
+          <div className="bg-green-50 p-6 rounded-lg shadow-md">
+            <h3 className="text-xl font-semibold text-green-800 mb-2">Donations</h3>
+            <p className="text-gray-700 text-3xl font-bold">${internData.donationsRaised}</p>
+            <p className="text-sm text-gray-500">Total Donations Raised</p>
+          </div>
+        </div>
+        <div className="mt-8 bg-purple-50 p-6 rounded-lg shadow-md">
+          <h3 className="text-xl font-semibold text-purple-800 mb-4">Rewards & Unlockables</h3>
+          <ul className="list-disc list-inside space-y-2 text-gray-700">
+            {internData.rewards.map((reward, index) => (
+              <li key={index}>{reward}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-8 text-center">
+          <button
+            onClick={() => {
+              setIsLoggedIn(false);
+              setInternData(null);
+            }}
+            className="py-2 px-6 rounded-md text-sm font-medium text-white bg-red-600 hover:bg-red-700"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="bg-gray-100 min-h-screen font-sans antialiased">
+      {isLoggedIn && internData ? <Dashboard /> : <Login />}
+    </div>
+  );
+};
+
+const rootElement = document.getElementById("root");
+const root = createRoot(rootElement);
+root.render(<App />);
+
+export default App;
